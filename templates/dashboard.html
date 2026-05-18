@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard IA - Operativo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0b0f19;
+            color: #cbd5e1;
+        }
+
+        /* Estilo de Widgets Analíticos */
+        .widget-card {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .widget-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .widget-card:hover {
+            transform: translateY(-5px);
+            border-color: #374151;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Colores de acento para los bordes al hacer hover */
+        .card-blue:hover::before {
+            background: #3b82f6;
+        }
+
+        .card-emerald:hover::before {
+            background: #10b981;
+        }
+
+        .card-purple:hover::before {
+            background: #8b5cf6;
+        }
+
+        .card-warning:hover::before {
+            background: #f59e0b;
+        }
+
+        .card-danger:hover::before {
+            background: #ef4444;
+        }
+
+        .list-group-item {
+            background-color: #111827;
+            border: 1px solid #1f2937;
+            margin-bottom: 0.5rem;
+            border-radius: 8px !important;
+            transition: all 0.2s;
+        }
+
+        .list-group-item:hover {
+            background-color: #1f2937;
+            border-color: #374151;
+        }
+
+        /* Insignias de neón suaves */
+        .badge-glow-blue {
+            background: rgba(59, 130, 246, 0.1);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .badge-glow-emerald {
+            background: rgba(16, 185, 129, 0.1);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .badge-glow-purple {
+            background: rgba(139, 92, 246, 0.1);
+            color: #a78bfa;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-dark bg-dark mb-4 border-bottom border-secondary border-opacity-25 sticky-top">
+        <div class="container-fluid px-4">
+            <span class="navbar-brand mb-0 h5 fw-bold font-monospace tracking-wide text-white">
+                <i class="fa-solid fa-chart-network text-info me-2"></i>DASHBOARD_IA_v1.0
+            </span>
+            <div class="d-flex align-items-center">
+                <span
+                    class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 me-3 py-2 px-3">
+                    <i class="fa-solid fa-circle text-success me-2" style="font-size: 8px;"></i>Sistema Operativo
+                </span>
+                <form action="{% url 'logout' %}" method="post" class="m-0">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-1 fw-bold">
+                        <i class="fa-solid fa-power-off me-1"></i> DESCONECTAR
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container pb-5 mt-4">
+        <section class="mb-5">
+            <h4 class="fw-bold text-white mb-4"><i class="fa-solid fa-database text-info me-2"></i>Módulo 1: Fundamentos
+                Teóricos</h4>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 widget-card card-blue p-2">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="card-title fw-bold text-white m-0">John McCarthy</h6>
+                                <i class="fa-solid fa-microchip text-primary opacity-50 fa-lg"></i>
+                            </div>
+                            <p class="card-text text-secondary text-sm">"La ciencia e ingeniería de hacer máquinas
+                                inteligentes, especialmente programas de cómputo."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 widget-card card-emerald p-2">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="card-title fw-bold text-white m-0">Russell & Norvig</h6>
+                                <i class="fa-solid fa-brain text-success opacity-50 fa-lg"></i>
+                            </div>
+                            <p class="card-text text-secondary text-sm">"El estudio de agentes que reciben percepciones
+                                del entorno y actúan de forma racional."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 widget-card card-purple p-2">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="card-title fw-bold text-white m-0">Elaine Rich</h6>
+                                <i class="fa-solid fa-code-branch text-purple opacity-50 fa-lg"
+                                    style="color: #a78bfa;"></i>
+                            </div>
+                            <p class="card-text text-secondary text-sm">"Hacer que las computadoras hagan cosas en las
+                                que, hoy por hoy, las personas son mejores."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5 mt-5">
+            <h4 class="fw-bold text-white mb-4"><i class="fa-solid fa-sitemap text-info me-2"></i>Módulo 2: Topologías
+                de Redes Neuronales</h4>
+
+            <div class="card widget-card p-4">
+                <p
+                    class="text-secondary mb-4 border-start border-3 border-info ps-3 bg-dark bg-opacity-50 p-3 rounded-end">
+                    Sistemas computacionales inspirados en la estructura biológica del cerebro humano, diseñados para el
+                    reconocimiento de patrones y predicción estadística.</p>
+
+                <h6 class="mb-3 fw-bold text-white text-uppercase tracking-wide fs-7">Clasificación de Arquitecturas
+                </h6>
+                <div class="list-group">
+                    <div class="list-group-item d-flex align-items-start p-3">
+                        <div class="badge badge-glow-blue rounded-1 me-3 py-2 px-3 fw-bold font-monospace"
+                            style="width: 70px;">MLP</div>
+                        <div>
+                            <h6 class="mb-1 fw-bold text-white">Perceptrón Multicapa (Feedforward)</h6>
+                            <small class="text-secondary">Arquitectura de propagación hacia adelante. Componente base
+                                estructural del Deep Learning moderno.</small>
+                        </div>
+                    </div>
+                    <div class="list-group-item d-flex align-items-start p-3">
+                        <div class="badge badge-glow-emerald rounded-1 me-3 py-2 px-3 fw-bold font-monospace"
+                            style="width: 70px;">CNN</div>
+                        <div>
+                            <h6 class="mb-1 fw-bold text-white">Redes Convolucionales</h6>
+                            <small class="text-secondary">Optimizadas para extracción de características espaciales. Uso
+                                primario en Computer Vision y análisis de tensores 2D/3D.</small>
+                        </div>
+                    </div>
+                    <div class="list-group-item d-flex align-items-start p-3">
+                        <div class="badge badge-glow-purple rounded-1 me-3 py-2 px-3 fw-bold font-monospace"
+                            style="width: 70px;">RNN</div>
+                        <div>
+                            <h6 class="mb-1 fw-bold text-white">Redes Recurrentes</h6>
+                            <small class="text-secondary">Topología con bucles de retroalimentación interna. Diseñadas
+                                para procesamiento de lenguaje natural y series temporales.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5 mt-5">
+            <h4 class="fw-bold text-white mb-4"><i class="fa-solid fa-satellite-dish text-info me-2"></i>Módulo 3:
+                Aplicaciones en la Industria</h4>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card h-100 widget-card card-warning p-3">
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold text-white mb-3"><i
+                                    class="fa-solid fa-chart-line text-warning me-2"></i>Analítica Financiera y de
+                                Riesgo</h6>
+                            <p class="card-text text-secondary small mb-0">Implementación de Machine Learning en
+                                <strong>Credit Risk Analytics</strong>. Las redes neuronales permiten modelar grandes
+                                volúmenes de datos para la estimación precisa de la Pérdida Esperada (Expected Loss),
+                                analizando variables complejas como PD (Probability of Default) y LGD (Loss Given
+                                Default) en extensas carteras de clientes.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 widget-card card-danger p-3">
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold text-white mb-3"><i
+                                    class="fa-solid fa-gamepad text-danger me-2"></i>Entornos Tácticos en Tiempo Real
+                            </h6>
+                            <p class="card-text text-secondary small mb-0">La IA optimiza motores de físicas y reduce el
+                                procesamiento de latencia en simuladores y entornos de <strong>gaming
+                                    competitivo</strong>. Además, se aplican algoritmos de redes neuronales para el
+                                procesamiento avanzado de audio espacial, logrando precisión posicional extrema en
+                                equipos de monitoreo (como IEMs o auriculares de estudio).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>
